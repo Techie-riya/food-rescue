@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food Rescue - Reduce Food Waste, Feed the Needy</title>
+  <link rel="icon" href="/static/images/logo.svg">
+  <!-- If someone double-clicks this file, show a clear message (the site needs the Python server) -->
+  <script>if(location.protocol==="file:"){document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="<div style='font-family:Arial;max-width:560px;margin:60px auto;padding:26px;border:2px solid #1b6e1f;border-radius:16px;line-height:1.6'><h2>Please start the server first</h2><p>Double-click <b>run.bat</b> (or run <b>python app.py</b>) and open <b>http://127.0.0.1:5000</b> in your browser.</p></div>";});}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- The menu bar is built by common.js (function renderHeader) -->
+  <header id="header" class="header"></header>
+  <div id="toasts" class="toasts"></div>
+
+  <main>
+    <!-- 1. HERO (big heading + photo) -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Reduce Food Waste...<br><span class="green-text">Feed</span> the Needy...</h1>
+        <p class="hero-sub">Share extra food, spread happiness.</p>
+        <a id="heroBtn" class="btn btn-big" href="/register?role=donor"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.300-8-11.200A4.800 4.800 0 0 1 12 7a4.800 4.800 0 0 1 8 2.800C20 15.700 12 21 12 21z"/></svg><span id="heroBtnText">Donate Food</span><svg viewBox="0 0 24 24"><path d="M4 11h13.200l-5.600-5.600L13 4l8 8-8 8-1.400-1.400 5.600-5.600H4z"/></svg></a>
+      </div>
+      <div class="hero-image"><img src="/static/images/hero-bowl.png" alt="Fresh vegetables in a heart shaped bowl"></div>
+      <svg class="hero-leaf" viewBox="0 0 90 130"><path d="M0 70C0 40 14 18 38 6c6 30 0 56-38 64z" fill="#6cc04a"/><path d="M8 130C0 100 10 74 40 62c10 30-2 56-32 68z" fill="#2f8f1f"/><path d="M60 40c20 6 30 22 28 44-24-4-36-20-28-44z" fill="#4caf1f"/></svg>
+    </section>
+
+    <!-- 2. THE THREE ICONS -->
+    <section class="strip">
+      <div class="strip-inner">
+        <div class="strip-item"><svg viewBox="0 0 64 64"><path d="M22 8h20v6h14v6H8v-6h14V8zm4 4v2h12v-2H26zM13 24h38l-3 32a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4l-3-32zm11 6v24h4V30h-4zm12 0v24h4V30h-4z"/></svg><div>Reduce<br>Food Waste</div></div>
+        <div class="strip-item"><svg viewBox="0 0 64 64"><circle cx="32" cy="18" r="9"/><path d="M14 54c0-11 8-18 18-18s18 7 18 18v4H14v-4z"/><circle cx="11" cy="26" r="6.500"/><path d="M0 52c0-8 5-13 12-13 2 0 4 .4 5.600 1.200C13 43 11 47 11 52v6H0v-6z"/><circle cx="53" cy="26" r="6.500"/><path d="M64 52c0-8-5-13-12-13-2 0-4 .4-5.600 1.200C51 43 53 47 53 52v6h11v-6z"/></svg><div>Help<br>People in Need</div></div>
+        <div class="strip-item"><svg viewBox="0 0 64 64"><path fill-rule="evenodd" d="M32 4a28 28 0 1 0 0 56 28 28 0 0 0 0-56zm0 5a23 23 0 1 1 0 46 23 23 0 0 1 0-46zM22 24a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm20 0a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM20 38c2 6 7 10 12 10s10-4 12-10l-4-1c-2 4-5 6-8 6s-6-2-8-6l-4 1z"/></svg><div>Build a<br>Kind Community</div></div>
+      </div>
+    </section>
+
+    <!-- 3. LIVE MAP OF INDIA -->
+    <section class="section container" id="map-section">
+      <h2 class="section-title">Live Food Map of India</h2>
+      <p class="section-sub">Green pins are food that is available right now. Press the button to see your own live location on the map.</p>
+      <div class="map-tools">
+        <button id="liveBtn" class="btn btn-small" type="button">📍 Show my live location</button>
+        <span id="liveStatus" class="muted small"></span>
+      </div>
+      <div id="homeMap" class="map"></div>
+    </section>
+
+    <!-- 4. NUMBERS -->
+    <section class="container">
+      <div class="stats">
+        <div class="stat"><b id="statListings">0</b><span>Food posted</span></div>
+        <div class="stat"><b id="statRescued">0</b><span>Meals rescued</span></div>
+        <div class="stat"><b id="statUsers">0</b><span>Members</span></div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section class="section container" id="how">
+      <h2 class="section-title">How it works</h2>
+      <p class="section-sub">Three simple steps from extra food to someone's plate.</p>
+      <div class="grid">
+        <div class="card step"><div class="emoji">🍛</div><h3>1. Donor posts food</h3><p class="muted">Add the food, a photo, the expiry time and pin the pickup place on the map.</p></div>
+        <div class="card step"><div class="emoji">🗺️</div><h3>2. Receiver finds it</h3><p class="muted">See food near you, filter it, claim it and get a 4-digit pickup code.</p></div>
+        <div class="card step"><div class="emoji">✅</div><h3>3. Pickup and rating</h3><p class="muted">Show the code to the donor, collect the food and rate the donor.</p></div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT -->
+    <section class="section band" id="about">
+      <div class="container">
+        <h2 class="section-title">About Food Rescue</h2>
+        <p class="section-sub">Every day, good food is thrown away while people go hungry. Food Rescue connects restaurants, hotels and shops that have extra food with NGOs and people who need it.</p>
+        <div class="grid">
+          <div class="card"><h3>🍽️ For donors</h3><p class="muted">Post extra food in under a minute. Get verified, collect ratings and see the difference you make.</p></div>
+          <div class="card"><h3>🤝 For receivers</h3><p class="muted">Find fresh food near you on the India map, claim it for free and pick it up before it expires.</p></div>
+          <div class="card"><h3>🔒 Safe and fair</h3><p class="muted">Pickup codes, allergen labels, ratings and a report button keep the food and the people safe.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section class="section container" id="contact">
+      <h2 class="section-title">Contact Us</h2>
+      <p class="section-sub">Have a question or an idea? Send us a message.</p>
+      <div class="card auth-card wide" style="margin-top:0">
+        <form id="contactForm" class="form">
+          <div class="row2"><input name="name" placeholder="Your name" maxlength="80" required><input type="email" name="email" placeholder="Your email" required></div>
+          <textarea name="message" placeholder="Your message" maxlength="1000" required></textarea>
+          <div id="contactMessage" class="message"></div>
+          <button class="btn" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- The footer is built by common.js (function renderFooter) -->
+  <footer id="footer" class="footer"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/home.js"></script>
+</body>
+</html>

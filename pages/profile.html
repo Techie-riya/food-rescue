@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile - Food Rescue</title>
+  <link rel="icon" href="/static/images/logo.svg">
+  <!-- If someone double-clicks this file, show a clear message (the site needs the Python server) -->
+  <script>if(location.protocol==="file:"){document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="<div style='font-family:Arial;max-width:560px;margin:60px auto;padding:26px;border:2px solid #1b6e1f;border-radius:16px;line-height:1.6'><h2>Please start the server first</h2><p>Double-click <b>run.bat</b> (or run <b>python app.py</b>) and open <b>http://127.0.0.1:5000</b> in your browser.</p></div>";});}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- The menu bar is built by common.js (function renderHeader) -->
+  <header id="header" class="header"></header>
+  <div id="toasts" class="toasts"></div>
+
+  <main>
+    <div class="container">
+      <h2 class="page-title">My profile 👤</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>My details</h3>
+          <form id="profileForm" class="form">
+            <label class="small muted">Email (cannot be changed)</label>
+            <input id="profileEmail" disabled>
+            <input name="name" id="profileName" placeholder="Name" maxlength="80" required>
+            <input name="city" id="profileCity" placeholder="City" list="cities" maxlength="60">
+            <input name="phone" id="profilePhone" placeholder="Phone (optional)" maxlength="15">
+            <div class="message" id="profileMessage"></div>
+            <button class="btn" type="submit">Save changes</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3>Change password</h3>
+          <form id="passwordForm" class="form">
+            <div class="password-box">
+        <input type="password" name="old_password" placeholder="Current password" autocomplete="current-password" required>
+        <div class="show-hide"><button type="button" data-show="yes">Show</button><button type="button" data-show="no" class="on">Hide</button></div>
+      </div>
+            <div class="password-box">
+        <input type="password" name="new_password" placeholder="New password (min 6 letters)" minlength="6" autocomplete="new-password" required>
+        <div class="show-hide"><button type="button" data-show="yes">Show</button><button type="button" data-show="no" class="on">Hide</button></div>
+      </div>
+            <div class="message" id="passwordMessage"></div>
+            <button class="btn" type="submit">Update password</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- The footer is built by common.js (function renderFooter) -->
+  <footer id="footer" class="footer"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/profile.js"></script>
+</body>
+</html>

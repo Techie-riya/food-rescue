@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Listings - Food Rescue</title>
+  <link rel="icon" href="/static/images/logo.svg">
+  <!-- If someone double-clicks this file, show a clear message (the site needs the Python server) -->
+  <script>if(location.protocol==="file:"){document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="<div style='font-family:Arial;max-width:560px;margin:60px auto;padding:26px;border:2px solid #1b6e1f;border-radius:16px;line-height:1.6'><h2>Please start the server first</h2><p>Double-click <b>run.bat</b> (or run <b>python app.py</b>) and open <b>http://127.0.0.1:5000</b> in your browser.</p></div>";});}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- The menu bar is built by common.js (function renderHeader) -->
+  <header id="header" class="header"></header>
+  <div id="toasts" class="toasts"></div>
+
+  <main>
+    <div class="container">
+      <div class="head-row page-title"><h2>My listings</h2><a class="btn btn-small" href="/donor/add">+ Donate food</a></div>
+      <p class="muted small" id="verifyNote"></p>
+      <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:20px">
+        <div class="stat"><b id="countTotal">0</b><span>Posted</span></div>
+        <div class="stat"><b id="countClaimed">0</b><span>Claimed</span></div>
+        <div class="stat"><b id="countDone">0</b><span>Completed</span></div>
+        <div class="stat"><b id="countRating">-</b><span id="ratingText">No ratings yet</span></div>
+      </div>
+      <p class="empty" id="emptyMessage" hidden>🍽️ You have no listings yet. <a href="/donor/add">Donate your first food</a></p>
+      <div class="table-wrap" id="tableWrap" hidden>
+        <table>
+          <thead><tr><th></th><th>Food</th><th>Quantity</th><th>Type</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="listBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- The footer is built by common.js (function renderFooter) -->
+  <footer id="footer" class="footer"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/donor.js"></script>
+</body>
+</html>

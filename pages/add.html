@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donate Food - Food Rescue</title>
+  <link rel="icon" href="/static/images/logo.svg">
+  <!-- If someone double-clicks this file, show a clear message (the site needs the Python server) -->
+  <script>if(location.protocol==="file:"){document.addEventListener("DOMContentLoaded",function(){document.body.innerHTML="<div style='font-family:Arial;max-width:560px;margin:60px auto;padding:26px;border:2px solid #1b6e1f;border-radius:16px;line-height:1.6'><h2>Please start the server first</h2><p>Double-click <b>run.bat</b> (or run <b>python app.py</b>) and open <b>http://127.0.0.1:5000</b> in your browser.</p></div>";});}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- The menu bar is built by common.js (function renderHeader) -->
+  <header id="header" class="header"></header>
+  <div id="toasts" class="toasts"></div>
+
+  <main>
+    <div class="container">
+      <div class="card auth-card wide">
+        <h2 id="formTitle">Donate food 🍲</h2>
+        <form id="listingForm" class="form">
+          <input name="item_name" placeholder="Food name (e.g. Veg biryani)" maxlength="100" required>
+          <div class="row2">
+            <input name="quantity" placeholder="Quantity (e.g. 20 plates)" maxlength="50" required>
+            <select name="category"><option>Cooked meal</option><option>Bakery</option><option>Fruits &amp; Veg</option><option>Packaged</option><option>Other</option></select>
+          </div>
+          <div class="radios">
+            <label><input type="radio" name="food_type" value="veg" checked> 🟢 Veg</label>
+            <label><input type="radio" name="food_type" value="nonveg"> 🔴 Non-veg</label>
+          </div>
+          <textarea name="description" maxlength="300" placeholder="Short note (optional), e.g. please bring your own box"></textarea>
+          <input name="contact_phone" placeholder="Phone number (shown to the receiver only after claim)" maxlength="15">
+
+          <label for="madeAt">🕒 When was it prepared? (optional)</label>
+          <input type="datetime-local" id="madeAt" name="made_at">
+          <label>⚠️ Allergens (tick if the food contains them)</label>
+          <div class="checks">
+            <label><input type="checkbox" name="allergens" value="nuts"> Nuts</label>
+            <label><input type="checkbox" name="allergens" value="dairy"> Dairy</label>
+            <label><input type="checkbox" name="allergens" value="gluten"> Gluten</label>
+            <label><input type="checkbox" name="allergens" value="egg"> Egg</label>
+            <label><input type="checkbox" name="allergens" value="soy"> Soy</label>
+          </div>
+
+          <label>📸 Photo of the food (optional: PNG, JPG or WEBP, max 3 MB)</label>
+          <input type="file" name="photo" id="photoInput" accept="image/png,image/jpeg,image/webp">
+          <img id="photoPreview" class="preview" alt="Photo preview" hidden>
+          <label id="removePhotoRow" class="small muted" hidden><input type="checkbox" name="remove_photo" value="1" style="width:auto"> Remove the current photo</label>
+
+          <label>📍 Pickup place (India)</label>
+          <input name="pickup_address" placeholder="Pickup address" maxlength="200" required>
+          <div class="map-tools">
+            <button type="button" class="btn btn-small btn-outline" id="findAddressBtn">🔎 Find on map</button>
+            <button type="button" class="btn btn-small btn-outline" id="myLocationBtn">📍 Use my location</button>
+            <span id="mapStatus" class="muted small">Click on the map to pin the exact place</span>
+          </div>
+          <div id="pickerMap" class="map"></div>
+          <input type="hidden" name="lat" id="lat"><input type="hidden" name="lng" id="lng">
+
+          <label for="expiry">⏳ Food is good until (expiry time)</label>
+          <div class="chips">
+            <button type="button" class="chip" data-hours="2">+2 hours</button><button type="button" class="chip" data-hours="4">+4 hours</button>
+            <button type="button" class="chip" data-hours="8">+8 hours</button><button type="button" class="chip" data-hours="24">+24 hours</button>
+          </div>
+          <input type="datetime-local" id="expiry" name="expiry_time" required>
+          <div class="message" id="formMessage"></div>
+          <button class="btn" type="submit" id="submitBtn">Post food</button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- The footer is built by common.js (function renderFooter) -->
+  <footer id="footer" class="footer"></footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/add.js"></script>
+</body>
+</html>
